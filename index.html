@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajasthan BCI Schools — Map</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js"></script>
+</head>
+<body>
+  <div class="mobile-bar">
+    <button id="drawerToggleBtn" class="btn-icon" type="button" aria-label="Toggle filters">&#9776;</button>
+    <div class="mobile-title">
+      <strong>Rajasthan BCI Schools</strong>
+      <span id="mobileSummary">Loading...</span>
+    </div>
+  </div>
+
+  <div class="app">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <div class="head-row">
+          <h1>Rajasthan BCI Schools</h1>
+          <button id="drawerCloseBtn" class="btn-icon mobile-close" type="button" aria-label="Close filters">&times;</button>
+        </div>
+        <p class="subtitle">Static directory of Basic &amp; Senior Computer Instructor posts</p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="statSchools">0</strong>
+            <span>Total schools</span>
+          </div>
+          <div class="stat is-green">
+            <strong id="statOccupied">0</strong>
+            <span>Occupied</span>
+          </div>
+          <div class="stat is-red">
+            <strong id="statEmpty">0</strong>
+            <span>Empty</span>
+          </div>
+        </div>
+
+        <div class="mapped-meta-row">
+          <span class="mapped-meta" id="mappedSummary">Loading static coordinates...</span>
+          <button id="exportStaticBtn" class="link-btn" type="button" title="Export updated schools_static.json">Export JSON</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="search-icon">&#8981;</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search school, ID, village, employee..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="select-grid">
+          <select id="districtFilter" aria-label="District">
+            <option value="">All districts (37)</option>
+          </select>
+          <select id="blockFilter" aria-label="Block" disabled>
+            <option value="">All blocks</option>
+          </select>
+          <select id="postFilter" aria-label="Post">
+            <option value="">All posts</option>
+          </select>
+          <select id="statusFilter" aria-label="Status">
+            <option value="">All status</option>
+            <option value="Occupied">Occupied</option>
+            <option value="Empty">Empty</option>
+            <option value="Mixed">Mixed</option>
+          </select>
+        </div>
+
+        <div class="legend-row">
+          <span class="pill"><i class="dot dot-occupied"></i>Occupied</span>
+          <span class="pill"><i class="dot dot-empty"></i>Empty</span>
+          <span class="pill"><i class="dot dot-mixed"></i>Mixed</span>
+          <select id="locationFilter" class="loc-select" aria-label="Location status">
+            <option value="">All locations</option>
+            <option value="mapped">Exact mapped</option>
+            <option value="not_found">Location not found</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="list-header">
+        <strong>Schools</strong>
+        <span id="listSummary">0 results</span>
+      </div>
+
+      <div id="schoolList" class="school-list">
+        <div class="empty-state">Loading static school dataset...</div>
+      </div>
+    </aside>
+
+    <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+
+    <main class="map-wrap">
+      <div class="map-pill" id="mapPill">
+        <strong>Rajasthan BCI Locator</strong>
+        <span>&bull;</span>
+        <span id="mapPillHint">Click a marker or school</span>
+      </div>
+
+      <div class="map-zoom-controls" aria-label="Map zoom controls">
+        <button id="zoomInBtn" class="zoom-btn" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+        <button id="zoomOutBtn" class="zoom-btn" type="button" title="Zoom out" aria-label="Zoom out">&minus;</button>
+        <button id="zoomFitBtn" class="zoom-btn zoom-fit" type="button" title="Fit filtered area / Reset view" aria-label="Fit map view">&#8982;</button>
+      </div>
+
+      <div id="map" class="map"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
