@@ -49,6 +49,7 @@ body {
 .mobile-title {
   display: flex;
   flex-direction: column;
+  flex: 1;
   min-width: 0;
 }
 
@@ -78,6 +79,34 @@ body {
 
 .mobile-close {
   display: none;
+}
+
+/* Contact button */
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #229ed9;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.contact-btn:hover {
+  background: #1b8ac0;
+}
+
+.mobile-bar .contact-btn {
+  margin-left: auto;
+}
+
+.sidebar-head .contact-btn {
+  margin: 0 0 12px;
 }
 
 /* Main 2-column app grid */
@@ -697,6 +726,11 @@ body {
   }
 
   .map-pill {
+    display: none;
+  }
+
+  /* Contact button inside the sidebar is redundant on mobile */
+  .sidebar-head .contact-btn {
     display: none;
   }
 }
